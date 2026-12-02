@@ -65,7 +65,20 @@
  function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
  function invitationUrl(g){return inviteBase+'?guest='+encodeURIComponent(g.invitation_token);}
  function phoneDigits(p){let n=String(p||'').replace(/\D/g,'');if(n.startsWith('0'))n='94'+n.slice(1);return n;}
- async function showApp(user){currentUser=user;$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');await loadDashboard();}
+async function showApp(user){
+  currentUser=user;
+  $('loginView').classList.add('hidden');
+  $('appView').classList.remove('hidden');
+
+  try {
+    await loadDashboard();
+  } catch(err) {
+    notice('appNotice',
+      'Dashboard loading failed: ' + (err.message || String(err)),
+      true
+    );
+  }
+}
  async function loadDashboard(){
   notice('appNotice','Loading your wedding data…');
   const {data:w,error:we}=await db.from('weddings').select('id,owner_id,couple_names,wedding_date,venue').eq('owner_id',currentUser.id).limit(1).maybeSingle();
