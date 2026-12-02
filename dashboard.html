@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wedding Guest Dashboard | Sandali & Matheesha</title>
+<meta name="robots" content="noindex,nofollow">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--ink:#26352d;--muted:#718078;--sage:#718b78;--sage2:#e9efe9;--cream:#faf9f5;--line:#e5e9e3;--white:#fff;--gold:#b99a62;--red:#a64f4f;--shadow:0 12px 35px #26352d12}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}.shell{max-width:1180px;margin:auto;padding:28px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand small{display:block;color:var(--sage);letter-spacing:.18em;text-transform:uppercase;font-size:10px;font-weight:700}.brand h1{font-family:Georgia,serif;font-weight:500;font-size:27px;margin:5px 0}.brand p{color:var(--muted);font-size:13px;margin:0}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 14px;border-radius:10px;font-size:13px;font-weight:650}.btn.primary{background:var(--sage);border-color:var(--sage);color:white}.btn.soft{background:var(--sage2);border-color:var(--sage2);color:#405d49}.btn.danger{color:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.login{width:min(430px,100%);background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px;box-shadow:var(--shadow)}.login h2{font-family:Georgia,serif;font-size:30px;font-weight:500;margin:8px 0}.login p{color:var(--muted);font-size:14px;line-height:1.6}.field{display:flex;flex-direction:column;gap:7px;margin:14px 0}.field label{font-size:12px;font-weight:700;color:#53645a}.field input,.field select,.search{width:100%;border:1px solid var(--line);background:white;border-radius:10px;padding:11px 12px;outline:none;color:var(--ink)}.field input:focus,.search:focus{border-color:var(--sage)}.notice{font-size:13px;color:var(--muted);margin-top:12px;min-height:20px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 4px 18px #26352d08}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-family:Georgia,serif;font-size:29px;font-weight:500;margin-top:5px}.stat small{font-size:11px;color:var(--muted)}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;margin:16px 0;box-shadow:0 4px 18px #26352d08}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.panel h3{font-family:Georgia,serif;font-size:21px;font-weight:500;margin:0}.sub{color:var(--muted);font-size:12px;margin:5px 0 0}.actions{display:flex;gap:9px;flex-wrap:wrap}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.inline{display:flex;gap:9px;align-items:end}.inline .field{flex:1;margin:0}.search{max-width:310px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf0eb;font-size:12px;vertical-align:middle}th{color:var(--muted);font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}td strong{font-size:13px}.muted{color:var(--muted)}.pill{display:inline-block;border-radius:99px;padding:5px 9px;font-size:10px;font-weight:750;background:#f1f3ef;color:#68746c}.pill.accepted{background:#e6f2e8;color:#397048}.pill.declined{background:#f8eaea;color:#a34c4c}.row-actions{display:flex;gap:6px;flex-wrap:wrap}.tiny{padding:6px 8px;font-size:11px}.empty{text-align:center;padding:35px;color:var(--muted);font-size:13px}.help{font-size:12px;color:var(--muted);line-height:1.6}.file-label{display:inline-flex;align-items:center;gap:8px}.file-label input{max-width:190px;font-size:12px}.footer{text-align:center;color:#89948c;font-size:11px;margin-top:28px}@media(max-width:760px){.shell{padding:20px 14px 40px}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.top{align-items:flex-start}.brand h1{font-size:23px}.panel{padding:15px}.panel-head{align-items:flex-start;flex-direction:column}.search{max-width:none;width:100%}.inline{align-items:stretch;flex-direction:column}.inline .field{width:100%}}
+</style>
+</head>
+<body>
+<div id="loginView" class="login-wrap">
+ <div class="login">
+  <div class="brand"><small>Private wedding workspace</small><h2>Welcome back</h2><p>Sign in to manage the guest list and responses for Sandali &amp; Matheesha.</p></div>
+  <form id="loginForm">
+   <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required placeholder="Your Supabase account email"></div>
+   <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Your account password"></div>
+   <button class="btn primary" id="loginBtn" type="submit" style="width:100%;margin-top:8px">Sign in</button>
+  </form><div id="loginNotice" class="notice" role="status"></div>
+  <p class="help">Use the email and password of the account that owns this wedding in Supabase. This page does not need a service-role key.</p>
+ </div>
+</div>
+<div id="appView" class="hidden">
+ <div class="shell">
+  <header class="top"><div class="brand"><small>Wedding management</small><h1>Sandali &amp; Matheesha</h1><p>Guest list · Invitations · RSVP tracking</p></div><button class="btn" id="logoutBtn">Sign out</button></header>
+  <div id="appNotice" class="notice" role="status"></div>
+  <section class="stats">
+   <div class="stat"><span>Total guests</span><strong id="totalStat">0</strong><small>Invitations created</small></div>
+   <div class="stat"><span>Accepted</span><strong id="acceptedStat">0</strong><small>Guests confirmed</small></div>
+   <div class="stat"><span>Declined</span><strong id="declinedStat">0</strong><small>Unable to attend</small></div>
+   <div class="stat"><span>Pending</span><strong id="pendingStat">0</strong><small>Awaiting response</small></div>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><div><h3>Add a guest</h3><p class="sub">Create one personal invitation link for each guest.</p></div></div>
+   <form id="addForm" class="inline">
+    <div class="field"><label for="guestName">Guest full name</label><input id="guestName" required maxlength="120" placeholder="e.g. Nimal Perera"></div>
+    <div class="field"><label for="guestPhone">Phone number</label><input id="guestPhone" maxlength="30" placeholder="07X XXX XXXX"></div>
+    <button class="btn primary" id="addBtn" type="submit">+ Add guest</button>
+   </form>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><div><h3>Import guest list</h3><p class="sub">Upload a CSV file with columns named <b>Name</b> and <b>Phone</b>.</p></div></div>
+   <div class="actions"><label class="btn file-label">Choose CSV <input id="csvFile" type="file" accept=".csv,text/csv"></label><button class="btn soft" id="importBtn" disabled>Import guests</button><button class="btn" id="sampleBtn">Download sample CSV</button><button class="btn" id="exportBtn">Export guest &amp; RSVP CSV</button></div>
+   <p id="importInfo" class="help">The first row should contain headings such as Name, Phone. Excel files should be saved as CSV UTF-8 before uploading.</p>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><div><h3>Guest list</h3><p class="sub">Search guests, copy invitation links, or send them through WhatsApp.</p></div><input id="searchInput" class="search" placeholder="Search name or phone…"></div>
+   <div class="table-wrap"><table><thead><tr><th>Guest</th><th>Phone</th><th>RSVP</th><th>Party size</th><th>Invitation</th><th>Actions</th></tr></thead><tbody id="guestRows"><tr><td colspan="6" class="empty">Loading guest list…</td></tr></tbody></table></div>
+  </section>
+  <div class="footer">Private dashboard · Sandali &amp; Matheesha · 11 February 2027</div>
+ </div>
+</div>
+<script>
+(() => {
+ const SUPABASE_URL='https://nbbywtyeiszxaifitlks.supabase.co';
+ const SUPABASE_KEY='sb_publishable_Now3KOqx8-yJJUFvEXO8gQ_gMO_LTyr';
+ const {createClient}=supabase;
+ const db=createClient(SUPABASE_URL,SUPABASE_KEY);
+ const $=id=>document.getElementById(id);
+ let currentUser=null,wedding=null,guests=[],rsvpsByGuest=new Map(),pendingCsv=[];
+ const inviteBase=new URL('index.html',location.href).href;
+ function notice(id,msg,isError=false){$(id).textContent=msg;$(id).style.color=isError?'#a64f4f':'';}
+ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ function invitationUrl(g){return inviteBase+'?guest='+encodeURIComponent(g.invitation_token);}
+ function phoneDigits(p){let n=String(p||'').replace(/\D/g,'');if(n.startsWith('0'))n='94'+n.slice(1);return n;}
+ async function showApp(user){currentUser=user;$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');await loadDashboard();}
+ async function loadDashboard(){
+  notice('appNotice','Loading your wedding data…');
+  const {data:w,error:we}=await db.from('weddings').select('id,owner_id,couple_names,wedding_date,venue').eq('owner_id',currentUser.id).limit(1).maybeSingle();
+  if(we)throw we;if(!w){throw new Error('No wedding was found for this account. Check that the wedding owner_id matches your Supabase Auth user.');}wedding=w;
+  await loadGuests();notice('appNotice','Dashboard connected successfully.');
+ }
+ async function loadGuests(){
+  const {data:g,error:ge}=await db.from('guests').select('id,wedding_id,full_name,phone,invitation_token,created_at').eq('wedding_id',wedding.id).order('full_name');
+  if(ge)throw ge;guests=g||[];rsvpsByGuest=new Map();
+  if(guests.length){const ids=guests.map(x=>x.id);const {data:r,error:re}=await db.from('rsvps').select('guest_id,response,guest_count,message,updated_at').in('guest_id',ids);if(re)throw re;(r||[]).forEach(x=>rsvpsByGuest.set(x.guest_id,x));}
+  render();
+ }
+ function render(){
+  let accepted=0,declined=0,pending=0;guests.forEach(g=>{const r=rsvpsByGuest.get(g.id);if(!r)pending++;else if(r.response==='accepted')accepted++;else if(r.response==='declined')declined++;});
+  $('totalStat').textContent=guests.length;$('acceptedStat').textContent=accepted;$('declinedStat').textContent=declined;$('pendingStat').textContent=pending;
+  const q=$('searchInput').value.trim().toLowerCase();const filtered=guests.filter(g=>(g.full_name||'').toLowerCase().includes(q)||(g.phone||'').toLowerCase().includes(q));
+  if(!filtered.length){$('guestRows').innerHTML='<tr><td colspan="6" class="empty">'+(guests.length?'No matching guests.':'No guests yet. Add a guest above or import a CSV file.')+'</td></tr>';return;}
+  $('guestRows').innerHTML=filtered.map(g=>{const r=rsvpsByGuest.get(g.id);const status=!r?'Pending':r.response==='accepted'?'Accepted':'Declined';const count=r?.response==='accepted'?(r.guest_count||1):'—';const url=invitationUrl(g);const wa=phoneDigits(g.phone);const msg=`Dear ${g.full_name}, you are warmly invited to celebrate with Sandali & Matheesha. Please open your personal invitation and RSVP here: ${url}`;return `<tr><td><strong>${esc(g.full_name)}</strong><div class="muted">${esc((r?.message||'').slice(0,75))}</div></td><td>${esc(g.phone||'—')}</td><td><span class="pill ${status.toLowerCase()}">${status}</span></td><td>${count}</td><td><button class="btn tiny copy-btn" data-url="${esc(url)}">Copy link</button></td><td><div class="row-actions"><button class="btn tiny soft wa-btn" data-phone="${esc(wa)}" data-msg="${esc(msg)}">WhatsApp</button><button class="btn tiny edit-btn" data-id="${esc(g.id)}">Edit</button><button class="btn tiny danger delete-btn" data-id="${esc(g.id)}">Delete</button></div></td></tr>`;}).join('');
+ }
+ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginBtn').disabled=true;notice('loginNotice','Signing in…');try{const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;await showApp(data.user);}catch(err){notice('loginNotice',err.message||'Could not sign in.',true);}finally{$('loginBtn').disabled=false;}});
+ $('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();currentUser=null;wedding=null;$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');notice('loginNotice','You have signed out.');});
+ $('addForm').addEventListener('submit',async e=>{e.preventDefault();$('addBtn').disabled=true;try{const full_name=$('guestName').value.trim(),phone=$('guestPhone').value.trim();if(!full_name)throw new Error('Enter the guest name.');const {error}=await db.from('guests').insert({wedding_id:wedding.id,full_name,phone:phone||null});if(error)throw error;$('addForm').reset();await loadGuests();notice('appNotice','Guest added and personal invitation link created.');}catch(err){notice('appNotice',err.message,true);}finally{$('addBtn').disabled=false;}});
+ $('searchInput').addEventListener('input',render);
+ $('guestRows').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{if(b.classList.contains('copy-btn')){await navigator.clipboard.writeText(b.dataset.url);notice('appNotice','Invitation link copied.');}else if(b.classList.contains('wa-btn')){if(!b.dataset.phone)throw new Error('Add a phone number to this guest first.');window.open('https://wa.me/'+b.dataset.phone+'?text='+encodeURIComponent(b.dataset.msg),'_blank','noopener');}else if(b.classList.contains('edit-btn')){const g=guests.find(x=>x.id===b.dataset.id);const name=prompt('Guest full name:',g.full_name);if(name===null)return;if(!name.trim())throw new Error('Guest name cannot be empty.');const phone=prompt('Phone number:',g.phone||'');if(phone===null)return;const {error}=await db.from('guests').update({full_name:name.trim(),phone:phone.trim()||null}).eq('id',g.id).eq('wedding_id',wedding.id);if(error)throw error;await loadGuests();notice('appNotice','Guest details updated.');}else if(b.classList.contains('delete-btn')){const g=guests.find(x=>x.id===b.dataset.id);if(!confirm(`Delete ${g.full_name} and their RSVP? This cannot be undone.`))return;const {error}=await db.from('guests').delete().eq('id',g.id).eq('wedding_id',wedding.id);if(error)throw error;await loadGuests();notice('appNotice','Guest deleted.');}}catch(err){notice('appNotice',err.message||'Action failed.',true);}});
+ function parseCSV(text){const rows=[];let row=[],cell='',quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'&&quoted&&text[i+1]==='"'){cell+='"';i++;}else if(c==='"'){quoted=!quoted;}else if(c===','&&!quoted){row.push(cell);cell='';}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(v=>v.trim()))rows.push(row);row=[];cell='';}else cell+=c;}row.push(cell);if(row.some(v=>v.trim()))rows.push(row);return rows;}
+ $('csvFile').addEventListener('change',async e=>{pendingCsv=[];$('importBtn').disabled=true;const f=e.target.files[0];if(!f){$('importInfo').textContent='Choose a CSV file to begin.';return;}try{const rows=parseCSV(await f.text());if(rows.length<2)throw new Error('The CSV file has no guest rows.');const headers=rows[0].map(x=>x.trim().toLowerCase());const ni=headers.findIndex(x=>['name','full name','full_name','guest name'].includes(x));const pi=headers.findIndex(x=>['phone','mobile','telephone','contact'].includes(x));if(ni<0)throw new Error('Could not find a Name or Full Name column.');pendingCsv=rows.slice(1).map(r=>({wedding_id:wedding.id,full_name:(r[ni]||'').trim(),phone:pi>=0?(r[pi]||'').trim()||null:null})).filter(x=>x.full_name);if(!pendingCsv.length)throw new Error('No valid guest names were found.');$('importInfo').textContent=`Ready to import ${pendingCsv.length} guest(s).`; $('importBtn').disabled=false;}catch(err){$('importInfo').textContent=err.message;}});
+ $('importBtn').addEventListener('click',async()=>{if(!pendingCsv.length)return;$('importBtn').disabled=true;try{const {error}=await db.from('guests').insert(pendingCsv);if(error)throw error;const n=pendingCsv.length;pendingCsv=[];$('csvFile').value='';$('importInfo').textContent=`Successfully imported ${n} guest(s).`;await loadGuests();notice('appNotice',`${n} guests imported. Individual invitation links have been generated.`);}catch(err){$('importInfo').textContent='Import failed: '+err.message;$('importBtn').disabled=false;}});
+ $('sampleBtn').addEventListener('click',()=>{const blob=new Blob(['Name,Phone\nNimal Perera,0771234567\nKumari Silva,0712345678\n'],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='wedding-guests-sample.csv';a.click();URL.revokeObjectURL(a.href);});
+ $('exportBtn').addEventListener('click',()=>{
+  const quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const rows=[['Name','Phone','RSVP','Guest Count','Message','RSVP Updated At','Invitation Link']];
+  guests.forEach(g=>{const r=rsvpsByGuest.get(g.id);rows.push([g.full_name,g.phone||'',r?.response||'pending',r?.guest_count||'',r?.message||'',r?.updated_at||'',invitationUrl(g)]);});
+  const csv='\ufeff'+rows.map(row=>row.map(quote).join(',')).join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sandali-matheesha-guests-rsvp.csv';a.click();URL.revokeObjectURL(a.href);
+ });
+ async function init(){try{const {data,error}=await db.auth.getSession();if(error)throw error;if(data.session){await showApp(data.session.user);}else{$('loginView').classList.remove('hidden');}}catch(err){notice('loginNotice',err.message||'Could not initialize dashboard.',true);}}
+ db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');}});
+ init().catch(err=>notice('loginNotice',err.message,true));
+})();
+</script>
+</body>
+</html>
