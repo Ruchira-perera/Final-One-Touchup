@@ -227,7 +227,7 @@ footer p{font-size:8px;letter-spacing:.2em;text-transform:uppercase}
    </div>
    <button type="button" class="confirm-btn" id="confirmRsvp">Confirm response</button>
    <div id="rsvpMessage" aria-live="polite">Please select your response and confirm.</div>
-   <div style="font-size:9px;color:#9a9d94;margin-top:12px;line-height:1.7">This preview stores your response only on this device. Online RSVP collection can be connected later.</div>
+   <div style="font-size:9px;color:#9a9d94;margin-top:12px;line-height:1.7">Your response will be securely sent to the couple.</div>
   </div>
  </div>
 </section>
@@ -235,34 +235,93 @@ footer p{font-size:8px;letter-spacing:.2em;text-transform:uppercase}
 </main>
 <script>
 (function(){
+ const SUPABASE_URL='https://nbbywtyeiszxaifitlks.supabase.co';
+ const SUPABASE_KEY='sb_publishable_Now3KOqx8-yJJUFvEXo8gQ_gMO_LTyr';
  const params=new URLSearchParams(location.search);
- const guest=(params.get('guest')||params.get('name')||'Dear Guest').trim().replace(/[<>]/g,'').slice(0,60);
- document.getElementById('guestName').textContent=guest==='Dear Guest'?'Dear Guest':guest;
- document.getElementById('rsvpGuest').textContent=(guest==='Dear Guest'?'Dear Guest':guest)+', we hope to celebrate with you.';
+ const token=(params.get('guest')||'').trim();
+ const guestNameEl=document.getElementById('guestName');
+ const rsvpGuestEl=document.getElementById('rsvpGuest');
+ const rsvpMessageEl=document.getElementById('rsvpMessage');
+ const confirmBtn=document.getElementById('confirmRsvp');
+ let guestRecord=null;
+ let selectedChoice='';
  const intro=document.getElementById('intro'), main=document.getElementById('invitation');
  function open(){intro.classList.add('opened');setTimeout(()=>{intro.classList.add('dismissed');main.classList.add('visible');setTimeout(()=>intro.style.display='none',1000)},1450)}
  document.getElementById('openInvite').addEventListener('click',open);
  document.getElementById('envelopeWrap').addEventListener('click',open);
+
+ async function apiRpc(name,body){
+   const response=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+name,{
+     method:'POST',
+     headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY},
+     body:JSON.stringify(body)
+   });
+   if(!response.ok){const detail=await response.text();throw new Error('Request failed ('+response.status+'): '+detail.slice(0,250));}
+   return response.json();
+ }
+ async function loadGuest(){
+   if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token)){
+     guestNameEl.textContent='Guest';
+     rsvpGuestEl.textContent='Please use the personal invitation link sent to you.';
+     rsvpMessageEl.textContent='A valid personal invitation link is required to RSVP.';
+     confirmBtn.disabled=true;
+     return;
+   }
+   try{
+     const rows=await apiRpc('lookup_guest',{p_token:token});
+     if(!Array.isArray(rows)||!rows.length||!rows[0].guest_name){throw new Error('This invitation link is not valid.');}
+     guestRecord=rows[0];
+     const fullName=guestRecord.guest_name.trim();
+     const firstName=fullName.split(/\s+/)[0];
+     guestNameEl.textContent=fullName;
+     rsvpGuestEl.textContent='Dear '+firstName+', we hope to celebrate with you.';
+     rsvpMessageEl.textContent='Please select your response and confirm.';
+   }catch(error){
+     guestNameEl.textContent='Guest';
+     rsvpGuestEl.textContent='We could not verify this invitation.';
+     rsvpMessageEl.textContent='This personal invitation link is invalid or unavailable. Please contact the couple.';
+     confirmBtn.disabled=true;
+     console.error(error);
+   }
+ }
+ loadGuest();
+
  const target=new Date('2027-02-11T10:00:00+05:30').getTime();
- function tick(){let diff=Math.max(0,target-Date.now());let d=Math.floor(diff/86400000);let h=Math.floor(diff%86400000/3600000);let m=Math.floor(diff%3600000/60000);let s=Math.floor(diff%60000/1000);
- document.getElementById('days').textContent=d;document.getElementById('hours').textContent=String(h).padStart(2,'0');document.getElementById('minutes').textContent=String(m).padStart(2,'0');document.getElementById('seconds').textContent=String(s).padStart(2,'0')}
+ function tick(){let diff=Math.max(0,target-Date.now());let d=Math.floor(diff/86400000);let h=Math.floor(diff%86400000/3600000);let m=Math.floor(diff%3600000/60000);let sec=Math.floor(diff%60000/1000);
+ document.getElementById('days').textContent=d;document.getElementById('hours').textContent=String(h).padStart(2,'0');document.getElementById('minutes').textContent=String(m).padStart(2,'0');document.getElementById('seconds').textContent=String(sec).padStart(2,'0')}
  tick();setInterval(tick,1000);
  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});
  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
- let selectedChoice='';
+
  document.querySelectorAll('[data-choice]').forEach(btn=>btn.addEventListener('click',()=>{
   document.querySelectorAll('[data-choice]').forEach(b=>b.classList.remove('selected'));
   btn.classList.add('selected'); selectedChoice=btn.dataset.choice;
-  document.getElementById('rsvpMessage').textContent='Your choice is '+(selectedChoice==='yes'?'Joyfully Accept':'Unable to Attend')+'. Please confirm below.';
+  rsvpMessageEl.textContent='Your choice is '+(selectedChoice==='yes'?'Joyfully Accept':'Unable to Attend')+'. Please confirm below.';
   document.getElementById('guestCountWrap').style.display=selectedChoice==='yes'?'block':'none';
  }));
- document.getElementById('confirmRsvp').addEventListener('click',()=>{
-  if(!selectedChoice){document.getElementById('rsvpMessage').textContent='Please choose whether you can attend.';return;}
-  const response={guest:guest,attendance:selectedChoice,guestCount:selectedChoice==='yes'?Number(document.getElementById('guestCount').value):0,message:document.getElementById('specialMessage').value.trim(),confirmedAt:new Date().toISOString()};
-  try{localStorage.setItem('sm-rsvp-'+guest,JSON.stringify(response));}catch(e){}
-  document.getElementById('rsvpMessage').textContent=selectedChoice==='yes'
-   ?'Thank you! Your response is confirmed for '+response.guestCount+' guest(s).'
-   :'Thank you for letting us know. Your response is confirmed.';
+ confirmBtn.addEventListener('click',async()=>{
+  if(!guestRecord){rsvpMessageEl.textContent='Please open your personal invitation link.';return;}
+  if(!selectedChoice){rsvpMessageEl.textContent='Please choose whether you can attend.';return;}
+  confirmBtn.disabled=true;
+  rsvpMessageEl.textContent='Sending your response...';
+  const guestCount=selectedChoice==='yes'?Number(document.getElementById('guestCount').value):1;
+  const message=document.getElementById('specialMessage').value.trim();
+  try{
+    const result=await apiRpc('submit_guest_rsvp',{
+      p_token:token,
+      p_response:selectedChoice==='yes'?'accepted':'declined',
+      p_guest_count:guestCount,
+      p_message:message
+    });
+    if(result!==true){throw new Error('The response was not accepted.');}
+    rsvpMessageEl.textContent=selectedChoice==='yes'
+      ?'Thank you! Your response is confirmed for '+guestCount+' guest(s).'
+      :'Thank you for letting us know. Your response is confirmed.';
+  }catch(error){
+    rsvpMessageEl.textContent='Sorry, we could not save your response. Please try again.';
+    confirmBtn.disabled=false;
+    console.error(error);
+  }
  });
 })();
 </script>
