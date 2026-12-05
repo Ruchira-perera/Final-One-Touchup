@@ -217,6 +217,39 @@ footer{color:#51483b}
   .hero-copy,.date-meta,.time-box span,.eyebrow,.family-card .role,.rsvp-field label{letter-spacing:.12em}
 }
 
+
+/* Couple memory gallery — isolated styles */
+.memory-gallery{padding:78px 18px 84px;background:linear-gradient(180deg,#f7f5ef 0%,#fbf9f4 100%);overflow:hidden;text-align:center}
+.memory-gallery .memory-kicker{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#8a795f;margin:0 0 12px}
+.memory-gallery h2{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,48px);font-weight:500;color:#40372d;margin:0 0 10px}
+.memory-gallery .memory-intro{font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:.04em;color:#786d60;margin:0 auto 32px;max-width:420px;line-height:1.8}
+.memory-gallery .memory-stage{position:relative;max-width:900px;height:clamp(310px,54vw,520px);margin:0 auto;display:flex;align-items:center;justify-content:center;touch-action:pan-y;user-select:none}
+.memory-gallery .memory-slide{position:absolute;width:min(54%,390px);height:88%;border:7px solid #fff;border-radius:5px;background:#e9e2d6;box-shadow:0 14px 38px rgba(54,43,29,.15);overflow:hidden;transition:transform .55s cubic-bezier(.2,.75,.25,1),opacity .45s ease,filter .45s ease;cursor:pointer}
+.memory-gallery .memory-slide img{width:100%;height:100%;display:block;object-fit:cover;pointer-events:none}
+.memory-gallery .memory-slide.is-center{z-index:3;opacity:1;transform:translateX(0) scale(1);filter:none;cursor:default}
+.memory-gallery .memory-slide.is-left{z-index:2;opacity:.62;transform:translateX(-73%) scale(.78);filter:saturate(.78)}
+.memory-gallery .memory-slide.is-right{z-index:2;opacity:.62;transform:translateX(73%) scale(.78);filter:saturate(.78)}
+.memory-gallery .memory-slide.is-hidden{z-index:1;opacity:0;transform:scale(.6);pointer-events:none}
+.memory-gallery .memory-controls{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:18px}
+.memory-gallery .memory-arrow{width:42px;height:42px;border:1px solid #c9bba7;border-radius:50%;background:transparent;color:#6b5a46;font-size:22px;line-height:1;cursor:pointer;transition:background .2s,color .2s}
+.memory-gallery .memory-arrow:hover{background:#75634d;color:#fff}
+.memory-gallery .memory-count{font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:.18em;color:#817563;min-width:54px}
+.memory-gallery .memory-dots{display:flex;justify-content:center;gap:7px;margin-top:18px}
+.memory-gallery .memory-dot{width:6px;height:6px;border:0;border-radius:50%;padding:0;background:#cfc4b4;cursor:pointer}
+.memory-gallery .memory-dot[aria-current="true"]{background:#806c52;transform:scale(1.35)}
+@media(max-width:600px){
+ .memory-gallery{padding:58px 10px 64px}
+ .memory-gallery .memory-intro{margin-bottom:22px}
+ .memory-gallery .memory-stage{height:390px}
+ .memory-gallery .memory-slide{width:68%;height:84%;border-width:5px}
+ .memory-gallery .memory-slide.is-left{transform:translateX(-58%) scale(.78)}
+ .memory-gallery .memory-slide.is-right{transform:translateX(58%) scale(.78)}
+ .memory-gallery .memory-controls{margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .memory-gallery .memory-slide{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -323,6 +356,29 @@ footer{color:#51483b}
   </div>
  </div>
 </section>
+
+<section class="memory-gallery" id="coupleMemories" aria-label="Couple photo gallery">
+ <p class="memory-kicker">A few moments to remember</p>
+ <h2>Our Memories</h2>
+ <p class="memory-intro">Little moments, endless memories — shared with love.</p>
+ <div class="memory-stage" id="memoryStage" aria-roledescription="carousel" aria-label="Wedding photographs">
+  <div class="memory-slide"><img src="gallery/memory-01.jpg" alt="Sandali and Matheesha together"></div>
+  <div class="memory-slide"><img src="gallery/memory-02.jpg" alt="Sandali and Matheesha walking together"></div>
+  <div class="memory-slide"><img src="gallery/memory-03.jpg" alt="Sandali holding her bouquet"></div>
+  <div class="memory-slide"><img src="gallery/memory-04.jpg" alt="Sandali and Matheesha sharing a moment"></div>
+  <div class="memory-slide"><img src="gallery/memory-05.jpg" alt="Sandali and Matheesha celebrating together"></div>
+  <div class="memory-slide"><img src="gallery/memory-06.jpg" alt="Sandali and Matheesha smiling together"></div>
+  <div class="memory-slide"><img src="gallery/memory-07.jpg" alt="Sandali and Matheesha at their wedding venue"></div>
+  <div class="memory-slide"><img src="gallery/memory-08.jpg" alt="Sandali and Matheesha from above at the venue"></div>
+ </div>
+ <div class="memory-controls">
+  <button class="memory-arrow" id="memoryPrev" type="button" aria-label="Previous photo">‹</button>
+  <span class="memory-count" id="memoryCount" aria-live="polite">01 / 08</span>
+  <button class="memory-arrow" id="memoryNext" type="button" aria-label="Next photo">›</button>
+ </div>
+ <div class="memory-dots" id="memoryDots" aria-label="Choose a photo"></div>
+</section>
+
 <footer><div class="footer-names">Sandali &amp; Matheesha</div><p>Thursday · 11 February 2027</p><p>With love, always ♡</p></footer>
 </main>
 <script>
@@ -417,5 +473,61 @@ footer{color:#51483b}
  });
 })();
 </script>
+
+<script>
+(function(){
+ const section=document.getElementById('coupleMemories');
+ if(!section) return;
+ const stage=section.querySelector('#memoryStage');
+ const slides=Array.from(stage.querySelectorAll('.memory-slide'));
+ const count=section.querySelector('#memoryCount');
+ const dotsWrap=section.querySelector('#memoryDots');
+ const prev=section.querySelector('#memoryPrev');
+ const next=section.querySelector('#memoryNext');
+ let current=0, startX=0, endX=0;
+ slides.forEach((slide,i)=>{
+  const dot=document.createElement('button');
+  dot.type='button'; dot.className='memory-dot';
+  dot.setAttribute('aria-label','Show photo '+(i+1));
+  dot.addEventListener('click',()=>show(i));
+  dotsWrap.appendChild(dot);
+  slide.addEventListener('click',()=>{
+   if(slide.classList.contains('is-left')) show((current-1+slides.length)%slides.length);
+   else if(slide.classList.contains('is-right')) show((current+1)%slides.length);
+  });
+ });
+ const dots=Array.from(dotsWrap.children);
+ function show(index){
+  current=(index+slides.length)%slides.length;
+  slides.forEach((slide,i)=>{
+   slide.classList.remove('is-center','is-left','is-right','is-hidden');
+   const offset=(i-current+slides.length)%slides.length;
+   if(offset===0) slide.classList.add('is-center');
+   else if(offset===1) slide.classList.add('is-right');
+   else if(offset===slides.length-1) slide.classList.add('is-left');
+   else slide.classList.add('is-hidden');
+  });
+  dots.forEach((dot,i)=>dot.setAttribute('aria-current',i===current?'true':'false'));
+  count.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+ }
+ prev.addEventListener('click',()=>show(current-1));
+ next.addEventListener('click',()=>show(current+1));
+ stage.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;},{passive:true});
+ stage.addEventListener('touchend',e=>{
+  endX=e.changedTouches[0].clientX;
+  if(Math.abs(endX-startX)>38) show(current+(endX<startX?1:-1));
+ },{passive:true});
+ stage.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse') startX=e.clientX;});
+ stage.addEventListener('pointerup',e=>{
+  if(e.pointerType==='mouse' && startX){
+   const delta=e.clientX-startX;
+   if(Math.abs(delta)>45) show(current+(delta<0?1:-1));
+   startX=0;
+  }
+ });
+ show(0);
+})();
+</script>
+
 </body>
 </html>
