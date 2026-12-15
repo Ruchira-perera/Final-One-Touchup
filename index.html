@@ -240,21 +240,28 @@ footer{color:#51483b}
 @media(prefers-reduced-motion:reduce){.memory-slide,.memory-arrow,.memory-dot{transition:none}}
 </style>
 
+
+<style id="cartoon-opening-screen">
+#intro{background:radial-gradient(ellipse at center,#fffefa 0%,#f2eadb 100%)}
+.intro-inner{width:min(440px,94vw);padding:12px 0}
+.intro-inner .top-note{margin-bottom:14px;color:#756448}
+.intro-couple-art{display:block;width:min(350px,82vw);height:auto;max-height:53svh;object-fit:contain;margin:0 auto 17px;border-radius:18px;box-shadow:0 15px 38px rgba(88,65,35,.13)}
+#intro .guest-line{font-size:clamp(21px,5vw,26px);margin:8px 0 5px}
+#intro .open-hint{margin:0 0 17px;letter-spacing:.15em}
+#intro .open-btn{min-width:220px;padding:15px 30px;border:1px solid #a88750;border-radius:999px;background:linear-gradient(135deg,#b89a66,#8d7041);box-shadow:0 8px 20px rgba(120,91,46,.2);font-weight:600;letter-spacing:.18em}
+#intro .open-btn:hover{background:linear-gradient(135deg,#a88750,#70552f)}
+@media(max-height:700px){.intro-couple-art{max-height:46svh;width:min(300px,72vw)}}
+</style>
 </head>
 <body>
 <div class="petal-layer" aria-hidden="true"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i></div>
 <div id="intro">
   <div class="intro-inner">
-    <div class="top-note">A little note, sealed with love</div>
-    <div class="envelope-wrap" id="envelopeWrap" aria-label="Wedding invitation envelope">
-      <div class="envelope">
-        <div class="letter"><small>Wedding invitation</small><strong>With love</strong><span>S &amp; M</span></div>
-        <div class="flap"></div><div class="seal"><span>S</span><span class="seal-heart">♥</span><span>M</span></div>
-      </div>
-    </div>
+    <div class="top-note">A warm welcome from Sandali &amp; Matheesha</div>
+    <img class="intro-couple-art" src="couple-ayubowan.gif" alt="3D cartoon bride and groom greeting with hands joined">
     <div class="guest-line">A special invitation for <span id="guestName">Dear Guest</span></div>
-    <p class="open-hint">You have been lovingly invited</p>
-    <button class="open-btn" id="openInvite">Touch to open</button>
+    <p class="open-hint">You are warmly invited</p>
+    <button class="open-btn" id="openInvite">Open Invitation</button>
   </div>
 </div>
 
@@ -393,9 +400,8 @@ footer{color:#51483b}
  let guestRecord=null;
  let selectedChoice='';
  const intro=document.getElementById('intro'), main=document.getElementById('invitation');
- function open(){intro.classList.add('opened');setTimeout(()=>{intro.classList.add('dismissed');main.classList.add('visible');setTimeout(()=>intro.style.display='none',1000)},1450)}
+ function open(){intro.classList.add('dismissed');main.classList.add('visible');setTimeout(()=>intro.style.display='none',950)}
  document.getElementById('openInvite').addEventListener('click',open);
- document.getElementById('envelopeWrap').addEventListener('click',open);
 
  async function apiRpc(name,body){
    const response=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+name,{
